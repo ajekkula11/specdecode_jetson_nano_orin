@@ -58,7 +58,7 @@ Write three small pieces in `bench/`:
    - Summarization: news articles from the CNN/DailyMail test split, cut to about 600 tokens.
    - Chat: open-ended questions from a public instruction set (for example Alpaca or MT-Bench first turns).
 2. **`loadgen.py`**: opens N concurrent users (N = 1, 2, 4, 8). Each user sends prompts one after another (closed loop) to `/v1/chat/completions` with streaming on, `temperature=0`, `max_tokens=256`. Logs one CSV row per request: start time, time to first token, end time, tokens generated, and the server's draft acceptance stats when available.
-3. **`run_sweep.sh`**: for each mode, start `llama-server` with `-np 8`, wait for it to load, start `tegrastats --interval 100 --logfile ...`, run `loadgen.py` for each load level and task, then stop the server. Repeat 5 times with shuffled order of load levels.
+3. **`run_sweep.sh`**: for each mode, clear the file cache (`sync; echo 3 > /proc/sys/vm/drop_caches`, needed on the Jetson or the GPU can fail to allocate memory), start `llama-server` with `-np 8`, wait for it to load, start `tegrastats --interval 100 --logfile ...`, run `loadgen.py` for each load level and task, then stop the server. Repeat 5 times with shuffled order of load levels.
 
 Use the same settings in every run: context 2048 per slot, same prompts, same output length, one warm-up request before measuring.
 

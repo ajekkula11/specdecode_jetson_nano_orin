@@ -29,4 +29,9 @@ Note: speculation is off by default in this version. `-md` alone does not enable
 | n-gram | same | 43.4 | 0 | 0 |
 | n-gram | "Repeat this paragraph exactly" | 120.4 | 48 | 40 (83%) |
 
+| none (4B target) | GPU question | 19.0 | n/a | n/a |
+| none (4B target) | copy paragraph | 18.9 | n/a | n/a |
+
+The 4B first failed with `cudaMalloc failed: out of memory` because 4 GiB sat in the file cache after the download. `sync; echo 3 > /proc/sys/vm/drop_caches` fixed it (free went from 2.1 to 6.9 GiB).
+
 Single requests only; not results. Takeaway for Step 2: the 0.6B draft slows the 1.7B target even at 1 user, so check the Qwen3-4B target.

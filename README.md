@@ -2,7 +2,7 @@
 
 End-of-semester research project (Research Methods). The project measures speculative decoding with several concurrent users on one NVIDIA Jetson Orin Nano Super (8 GB unified memory), finds the user count where it stops helping, and tests a simple load-based on/off switch.
 
-Status: **Step 2 done**: model pair chosen (Qwen3-4B target, Qwen3-0.6B draft). Next: Step 3, benchmark harness. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
+Status: **Step 3 done**: harness written and tested on the board (8 users fit with the draft model loaded, about 830 MB to spare). Next: Step 4, full sweep. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
 
 ## Research question
 
@@ -89,12 +89,23 @@ git checkout "$(cat ../bench/LLAMA_CPP_COMMIT)"
 cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=87 -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j6 --target llama-server
 
-# 4. Benchmark client environment
-python3 -m venv ~/specvenv && source ~/specvenv/bin/activate
-pip install aiohttp pandas
+# 4. Benchmark client
+# none needed on the Jetson: the bench scripts use the Python standard library only
 ```
 
-Models (4-bit `Q4_K_M` GGUF) go in `models/` and are not committed.
+Models (4-bit `Q4_K_M` GGUF) go in `~/models/` and are not committed.
+
+Running the sweep:
+
+```bash
+# One time: let the sweep clear the file cache without a password prompt
+echo "$USER ALL=(root) NOPASSWD: /usr/bin/tee /proc/sys/vm/drop_caches" | sudo tee /etc/sudoers.d/dropcaches
+sudo chmod 440 /etc/sudoers.d/dropcaches && sudo visudo -c
+
+python3 bench/fetch_prompts.py     # once: 40 summarization + 40 chat prompts
+sudo jetson_clocks
+bash bench/run_sweep.sh            # inside tmux; about 3 hours
+```
 
 ## Repository layout
 

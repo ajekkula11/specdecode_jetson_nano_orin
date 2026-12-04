@@ -28,7 +28,8 @@ Each step ends with a **done when** check and a **GitHub update** (commit plus a
    - none: `llama-server -m target.gguf -ngl 99 -np 1 -c 2048`
    - draft: add `-md draft.gguf -ngld 99`
    - n-gram: add `--spec-type ngram-simple` (no draft model)
-6. Check the flag names against `llama-server --help` for the pinned commit, since they change between versions.
+6. Turn off Qwen3's thinking mode in every request by adding `/no_think` to the prompt, so output lengths are comparable across runs.
+7. Check the flag names against `llama-server --help` for the pinned commit, since they change between versions.
 
 **Done when:** all three modes answer a request on the GPU, and `tegrastats` shows GPU activity.
 

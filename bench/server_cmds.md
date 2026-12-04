@@ -33,5 +33,11 @@ Note: speculation is off by default in this version. `-md` alone does not enable
 | none (4B target) | copy paragraph | 18.9 | n/a | n/a |
 
 The 4B first failed with `cudaMalloc failed: out of memory` because 4 GiB sat in the file cache after the download. `sync; echo 3 > /proc/sys/vm/drop_caches` fixed it (free went from 2.1 to 6.9 GiB).
+| draft (0.6B) on 4B | GPU question | 23.5 (1.24x) | 84 | 40 (48%) |
+| draft (0.6B) on 4B | copy paragraph | 36.0 (1.90x) | 45 | 42 (93%) |
 
-Single requests only; not results. Takeaway for Step 2: the 0.6B draft slows the 1.7B target even at 1 user, so check the Qwen3-4B target.
+The 4B + draft server first failed with `cudaMalloc failed: out of memory` on the draft KV cache (224 MiB), even after dropping caches and with `-lm none`: loading reads the files through the page cache, and on the Jetson that cache is not given back to the GPU. **`-lm dio` (direct I/O) fixed it.** With both models loaded at 1 slot: used 4.4 GiB, buff/cache 442 MiB, available 2.7 GiB.
+
+**Use `-lm dio` and drop caches before every server start.**
+
+Single requests only; not results. Step 2 decision: the 0.6B draft slows the 1.7B target (0.67x) but speeds up the 4B target (1.24x to 1.90x), so the study uses **Qwen3-4B target + Qwen3-0.6B draft**.

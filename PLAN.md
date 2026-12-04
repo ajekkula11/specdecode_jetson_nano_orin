@@ -48,6 +48,8 @@ This one check prevents a null result caused by a bad model choice.
 
 **Done when:** one model pair is chosen and written in the README.
 
+**Result:** 1.7B target with draft was 0.67x (slower). 4B target with draft was 1.24x (open question) and 1.90x (copy task). Chosen pair: Qwen3-4B + Qwen3-0.6B. Servers must start with `-lm dio` (see `bench/server_cmds.md`).
+
 ---
 
 ## Step 3. Benchmark harness
@@ -155,7 +157,6 @@ Write sections 3 and 4 first, since they come straight from the results.
 
 ## Optional, only if Steps 1 to 6 finish early
 
-- Second model pair (Qwen3-4B target with Qwen3-0.6B draft).
 - Third task type (code editing, which also copies from the input).
 
 ## Not doing

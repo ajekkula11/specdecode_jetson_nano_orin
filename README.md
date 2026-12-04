@@ -2,7 +2,7 @@
 
 End-of-semester research project (Research Methods). The project measures speculative decoding with several concurrent users on one NVIDIA Jetson Orin Nano Super (8 GB unified memory), finds the user count where it stops helping, and tests a simple load-based on/off switch.
 
-Status: **Step 1 done** (board headless, llama.cpp built with CUDA, all three modes verified). Next: Step 2. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
+Status: **Step 2 done**: model pair chosen (Qwen3-4B target, Qwen3-0.6B draft). Next: Step 3, benchmark harness. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
 
 ## Research question
 
@@ -27,7 +27,7 @@ At how many concurrent users does speculative decoding stop beating plain decodi
 ## Scope
 
 **In scope (minimum to finish):**
-- One model pair: Qwen3-1.7B (target) and Qwen3-0.6B (draft), 4-bit GGUF
+- One model pair: Qwen3-4B (target) and Qwen3-0.6B (draft), 4-bit GGUF. (Qwen3-1.7B was tried first; the draft made it slower, see `bench/server_cmds.md`.)
 - Three modes: no speculation, draft model, n-gram (`ngram-simple`)
 - Four load levels: 1, 2, 4, 8 concurrent users
 - Two task types: summarization (copies from the input) and open-ended chat
@@ -35,7 +35,7 @@ At how many concurrent users does speculative decoding stop beating plain decodi
 - 5 repeats per setting, 95% confidence intervals
 - One threshold switch, tested on one quiet, busy, quiet traffic trace
 
-**Optional (only if time allows):** a second model pair (Qwen3-4B target), a third task type (code editing).
+**Optional (only if time allows):** a third task type (code editing).
 
 **Out of scope:** multi-GPU serving, edge-to-cloud setups, training new draft models, EAGLE-style drafters.
 

@@ -2,7 +2,7 @@
 
 End-of-semester research project (Research Methods). The project measures speculative decoding with several concurrent users on one NVIDIA Jetson Orin Nano Super (8 GB unified memory), finds the user count where it stops helping, and tests a simple load-based on/off switch.
 
-Status: **Step 0, setup.** See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
+Status: **Step 1 done** (board headless, llama.cpp built with CUDA, all three modes verified). Next: Step 2. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
 
 ## Research question
 

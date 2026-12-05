@@ -22,7 +22,9 @@ mkdir -p "$OUT"
 
 # Same server settings for every mode: 8 slots of 1024 tokens, q8_0 KV cache.
 # -lm dio avoids the page-cache double count that caused out-of-memory errors.
-COMMON="-m $TARGET -ngl 99 -np 8 -c 8192 -fa on -ctk q8_0 -ctv q8_0 -lm dio --port 8080"
+# -cram 0 turns off the host-RAM prompt cache (default 8 GiB). On the Jetson it
+# shares memory with the GPU; it filled RAM and swap and froze the board.
+COMMON="-m $TARGET -ngl 99 -np 8 -c 8192 -fa on -ctk q8_0 -ctv q8_0 -lm dio -cram 0 --port 8080"
 
 server_args() {
   case $1 in
@@ -58,6 +60,7 @@ for mode in $MODES; do
     continue
   fi
   free -m > "$OUT/mem-$mode-$STAMP.txt"
+  ( while kill -0 $SERVER 2>/dev/null; do echo "$(date +%T) $(free -m | awk '/Mem:/{print "avail_mb="$7}') $(free -m | awk '/Swap:/{print "swap_used_mb="$3}')"; sleep 30; done ) >> "$OUT/memwatch-$mode-$STAMP.log" &
 
   # Warm-up request, not recorded.
   python3 bench/loadgen.py --users 1 --requests 1 --task chat --mode warmup \

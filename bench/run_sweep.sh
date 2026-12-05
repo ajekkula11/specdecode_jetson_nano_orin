@@ -20,6 +20,13 @@ STAMP=$(date +%Y%m%d-%H%M%S)
 CSV=$OUT/requests-$STAMP.csv
 mkdir -p "$OUT"
 
+# Refuse to start if another server or sweep is already running; two sweeps
+# would share one server and spoil each other's timings.
+if pgrep -x llama-server >/dev/null || [ "$(pgrep -fc "bash bench/run_sweep.sh")" -gt 1 ]; then
+  echo "another llama-server or sweep is already running; stop it first" >&2
+  exit 1
+fi
+
 # Same server settings for every mode: 8 slots of 1024 tokens, q8_0 KV cache.
 # -lm dio avoids the page-cache double count that caused out-of-memory errors.
 # -cram 0 turns off the host-RAM prompt cache (default 8 GiB). On the Jetson it

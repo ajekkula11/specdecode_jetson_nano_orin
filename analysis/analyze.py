@@ -135,19 +135,37 @@ def summarize(runs):
     return out
 
 
+def verdict(s, h):
+    """faster / slower / no clear difference, from the speedup and its 95% CI."""
+    if math.isnan(s):
+        return "n/a"
+    if math.isnan(h):
+        h = 0.0
+    # Must be outside the CI and at least 3% away from 1.0 to count.
+    if s - h > 1.0 and s > 1.03:
+        return "faster"
+    if s + h < 1.0 and s < 0.97:
+        return "slower"
+    return "no clear difference"
+
+
 def crossover(summary, mode, task):
     pts = sorted((r["users"], r["speedup"], r["speedup_ci"]) for r in summary
                  if r["mode"] == mode and r["task"] == task)
     if not pts:
         return "no data"
-    prev = None
-    for u, s, h in pts:
-        if s < 1.0:
-            if prev is None:
-                return f"below 1.0x already at {u} user(s) ({s:.2f}x)"
-            return f"between {prev} and {u} users ({s:.2f}x at {u})"
-        prev = u
-    return f"none up to {pts[-1][0]} users (still {pts[-1][1]:.2f}x)"
+    v = [(u, s, verdict(s, h)) for u, s, h in pts]
+    faster = [u for u, _, x in v if x == "faster"]
+    slower = [u for u, _, x in v if x == "slower"]
+    detail = ", ".join(f"{u}u {s:.2f}x ({x})" for u, s, x in v)
+    if not faster and not slower:
+        return f"never clearly faster or slower than plain decoding [{detail}]"
+    if not slower:
+        return f"clearly faster up to {max(faster)} user(s), never clearly slower [{detail}]"
+    if not faster:
+        return f"never clearly faster; clearly slower from {min(slower)} users [{detail}]"
+    return (f"clearly faster up to {max(faster)} user(s), clearly slower from "
+            f"{min(slower)} users; crossover lies between [{detail}]")
 
 
 def fmt(x, nd=2):
@@ -188,7 +206,7 @@ def write_outputs(runs, summary, out):
             if cands:
                 best = max(cands, key=lambda x: x["tok_per_s"])
                 lines.append(f"- {u} user(s): {best['mode']} ({fmt(best['tok_per_s'],1)} tok/s)")
-        lines += ["", "**Crossover (speedup drops below 1.0x):**", ""]
+        lines += ["", "**Crossover (judged by the 95% CI of the speedup):**", ""]
         for mode in ["draft", "ngram"]:
             lines.append(f"- {mode}: {crossover(summary, mode, task)}")
         lines.append("")

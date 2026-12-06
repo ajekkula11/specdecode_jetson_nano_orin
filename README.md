@@ -2,7 +2,7 @@
 
 End-of-semester research project (Research Methods). The project measures speculative decoding with several concurrent users on one NVIDIA Jetson Orin Nano Super (8 GB unified memory), finds the user count where it stops helping, and tests a simple load-based on/off switch.
 
-Status: **Step 3 done**: harness written and tested on the board (8 users fit with the draft model loaded, about 830 MB to spare). Next: Step 4, full sweep. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
+Status: **Steps 4 and 5 done**: full sweep (120 runs) and analysis in [results/](results/README.md). Draft-model speculation helps up to about 4 users and slows things down at 8. Next: Step 6, load-aware switch. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
 
 ## Research question
 

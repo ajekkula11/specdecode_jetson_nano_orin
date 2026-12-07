@@ -2,7 +2,7 @@
 
 Full sweep run 2026-12-04, 18:08 to 20:39 PT, on the Jetson Orin Nano Super (25W, `jetson_clocks`, headless).
 Qwen3-4B Q4_K_M target, Qwen3-0.6B Q4_K_M draft, llama.cpp `a4e5552`, 8 slots of 1024 tokens, q8_0 KV cache.
-120 runs (3 modes x 4 user levels x 2 tasks x 5 repeats), 4 requests per user, max 256 output tokens, temperature 0. 0 failed requests.
+120 runs (3 modes x 4 user levels x 2 tasks x 5 repeats), plus 40 runs of tuned n-gram on 2026-12-06, 4 requests per user, max 256 output tokens, temperature 0. 0 failed requests.
 
 Generated with `python3 analysis/analyze.py`.
 
@@ -30,6 +30,8 @@ Generated with `python3 analysis/analyze.py`.
 Crossover: between 4 and 8 users for chat, between 2 and 8 users for summarization (most likely near 4, where the speedup is 0.99x).
 
 **N-gram (`ngram-simple`, default settings):** no clear speedup or slowdown at any user count. Acceptance was 0 to 10%: the default needs a 12-token exact match, and summaries rarely copy 12 tokens in a row. In the smoke test, a word-for-word copy prompt gave 2.95x, so the mode works when text is copied exactly.
+
+**Tuned n-gram (`ngram4`: 4-token match, 16-token draft), rerun 2026-12-06:** acceptance rose to about 9 to 10%. Same pattern as the draft model, but smaller: 1.04x at 1 user on summaries (clearly faster), no clear difference at 2 and 4 users, and clearly slower at 8 users (0.86x chat, 0.89x summaries). Its speedups use the plain-decoding runs from the main sweep as the baseline, recorded two days earlier with the same settings.
 
 **Energy per token:** draft mode uses less energy per token wherever it is faster (for example 0.77 vs 1.05 J/token, chat, 1 user) and more at 8 users.
 

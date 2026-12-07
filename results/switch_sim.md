@@ -1,7 +1,7 @@
 # Load-aware switch (estimated)
 
 Trace: [1, 8, 1] users, 180 s per phase. Switch rule: draft model at or below 4 users, plain decoding above.
-Measured server start-up time (lost per switch): draft 42.3 s, ngram 35.4 s, none 35.4 s.
+Measured server start-up time (lost per switch): draft 42.3 s, ngram 35.4 s, ngram4 36.5 s, none 35.4 s.
 
 ## chat
 

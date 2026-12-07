@@ -38,6 +38,8 @@ server_args() {
     none)  echo "$COMMON" ;;
     draft) echo "$COMMON -md $DRAFT -ngld 99 -ctkd q8_0 -ctvd q8_0 --spec-type draft-simple" ;;
     ngram) echo "$COMMON --spec-type ngram-simple" ;;
+    # Tuned n-gram (rerun after the main sweep): 4-token lookup, 16-token draft.
+    ngram4) echo "$COMMON --spec-type ngram-simple --spec-ngram-simple-size-n 4 --spec-ngram-simple-size-m 16" ;;
   esac
 }
 

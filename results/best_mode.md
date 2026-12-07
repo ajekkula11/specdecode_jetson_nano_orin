@@ -30,6 +30,7 @@ Mean of repeats; ± is the 95% confidence interval (t-distribution).
 
 - draft: clearly faster up to 4 user(s), clearly slower from 8 users; crossover lies between [1u 1.24x (faster), 2u 1.33x (no clear difference), 4u 1.16x (faster), 8u 0.82x (slower)]
 - ngram: never clearly faster or slower than plain decoding [1u 1.00x (no clear difference), 2u 0.96x (no clear difference), 4u 1.02x (no clear difference), 8u 0.97x (no clear difference)]
+- ngram4: no data
 
 ## summarize
 
@@ -59,3 +60,4 @@ Mean of repeats; ± is the 95% confidence interval (t-distribution).
 
 - draft: clearly faster up to 1 user(s), clearly slower from 8 users; crossover lies between [1u 1.12x (faster), 2u 1.18x (no clear difference), 4u 0.99x (no clear difference), 8u 0.66x (slower)]
 - ngram: never clearly faster or slower than plain decoding [1u 1.00x (no clear difference), 2u 0.97x (no clear difference), 4u 1.02x (no clear difference), 8u 0.99x (no clear difference)]
+- ngram4: no data

@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 # Two-sided 95% t critical values by degrees of freedom.
 T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447,
        7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228}
-MODES = ["none", "draft", "ngram"]
+MODES = ["none", "draft", "ngram", "ngram4"]
 
 
 def ci95(xs):
@@ -207,7 +207,7 @@ def write_outputs(runs, summary, out):
                 best = max(cands, key=lambda x: x["tok_per_s"])
                 lines.append(f"- {u} user(s): {best['mode']} ({fmt(best['tok_per_s'],1)} tok/s)")
         lines += ["", "**Crossover (judged by the 95% CI of the speedup):**", ""]
-        for mode in ["draft", "ngram"]:
+        for mode in ["draft", "ngram", "ngram4"]:
             lines.append(f"- {mode}: {crossover(summary, mode, task)}")
         lines.append("")
     with open(os.path.join(out, "best_mode.md"), "w") as f:
@@ -223,9 +223,9 @@ def plot(summary, tasks, out):
     except Exception as e:
         print(f"skipping figures (matplotlib unavailable: {type(e).__name__})")
         return
-    colors = {"none": "#6b7280", "draft": "#2563eb", "ngram": "#d97706"}
+    colors = {"none": "#6b7280", "draft": "#2563eb", "ngram": "#d97706", "ngram4": "#059669"}
     for key, ylabel, fname, modes in [
-        ("speedup", "Speedup vs plain decoding", "fig_speedup.png", ["draft", "ngram"]),
+        ("speedup", "Speedup vs plain decoding", "fig_speedup.png", ["draft", "ngram", "ngram4"]),
         ("j_per_token", "Energy per token (J)", "fig_energy.png", MODES),
     ]:
         fig, axes = plt.subplots(1, len(tasks), figsize=(4.2 * len(tasks), 3.2), sharey=True)

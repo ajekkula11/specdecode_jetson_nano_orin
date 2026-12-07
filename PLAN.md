@@ -121,6 +121,8 @@ Test: one traffic trace that goes 1 user for 3 minutes, 8 users for 3 minutes, 1
 
 **Done when:** the switch has a results table against the three fixed settings.
 
+**Status:** option 1 is not available in the pinned build, so the switch restarts the server (option 2, about 35 to 42 s per restart). A first estimate from sweep data is in [results/switch_sim.md](results/switch_sim.md). The real switch is `bench/switch_proxy.py` (threshold 4, 10 s hold), driven by `bench/trace.py` through `bench/run_switch_test.sh`. To keep the run near 1.5 hours it uses 3 repeats and compares the switch with always none and always draft only, since n-gram never clearly helped at any load.
+
 **GitHub update:** commit the proxy, trace script, and results.
 
 ---

@@ -1,0 +1,120 @@
+17:35:04 mode=ngram4 rep=1 task=summarize users=2 start
+ngram4 summarize users=2 rep=1: 8/8 ok, 1044 tokens in 52.1s = 20.0 tok/s total
+17:35:56 mode=ngram4 rep=1 task=summarize users=2 end
+17:35:56 mode=ngram4 rep=1 task=summarize users=8 start
+ngram4 summarize users=8 rep=1: 32/32 ok, 4388 tokens in 83.0s = 52.9 tok/s total
+17:37:19 mode=ngram4 rep=1 task=summarize users=8 end
+17:37:19 mode=ngram4 rep=1 task=summarize users=1 start
+ngram4 summarize users=1 rep=1: 4/4 ok, 475 tokens in 25.8s = 18.4 tok/s total
+17:37:45 mode=ngram4 rep=1 task=summarize users=1 end
+17:37:45 mode=ngram4 rep=1 task=summarize users=4 start
+ngram4 summarize users=4 rep=1: 16/16 ok, 2225 tokens in 101.2s = 22.0 tok/s total
+17:39:27 mode=ngram4 rep=1 task=summarize users=4 end
+17:39:27 mode=ngram4 rep=1 task=chat users=1 start
+ngram4 chat users=1 rep=1: 4/4 ok, 823 tokens in 43.2s = 19.0 tok/s total
+17:40:10 mode=ngram4 rep=1 task=chat users=1 end
+17:40:10 mode=ngram4 rep=1 task=chat users=2 start
+ngram4 chat users=2 rep=1: 8/8 ok, 1768 tokens in 60.3s = 29.3 tok/s total
+17:41:11 mode=ngram4 rep=1 task=chat users=2 end
+17:41:11 mode=ngram4 rep=1 task=chat users=4 start
+ngram4 chat users=4 rep=1: 16/16 ok, 3355 tokens in 85.3s = 39.3 tok/s total
+17:42:36 mode=ngram4 rep=1 task=chat users=4 end
+17:42:36 mode=ngram4 rep=1 task=chat users=8 start
+ngram4 chat users=8 rep=1: 32/32 ok, 6534 tokens in 103.5s = 63.1 tok/s total
+17:44:20 mode=ngram4 rep=1 task=chat users=8 end
+17:44:20 mode=ngram4 rep=2 task=summarize users=2 start
+ngram4 summarize users=2 rep=2: 8/8 ok, 1195 tokens in 72.9s = 16.4 tok/s total
+17:45:33 mode=ngram4 rep=2 task=summarize users=2 end
+17:45:33 mode=ngram4 rep=2 task=summarize users=4 start
+ngram4 summarize users=4 rep=2: 16/16 ok, 2191 tokens in 101.3s = 21.6 tok/s total
+17:47:14 mode=ngram4 rep=2 task=summarize users=4 end
+17:47:14 mode=ngram4 rep=2 task=summarize users=8 start
+ngram4 summarize users=8 rep=2: 32/32 ok, 4475 tokens in 86.7s = 51.6 tok/s total
+17:48:41 mode=ngram4 rep=2 task=summarize users=8 end
+17:48:41 mode=ngram4 rep=2 task=summarize users=1 start
+ngram4 summarize users=1 rep=2: 4/4 ok, 618 tokens in 34.8s = 17.8 tok/s total
+17:49:16 mode=ngram4 rep=2 task=summarize users=1 end
+17:49:16 mode=ngram4 rep=2 task=chat users=8 start
+ngram4 chat users=8 rep=2: 32/32 ok, 6654 tokens in 130.5s = 51.0 tok/s total
+17:51:26 mode=ngram4 rep=2 task=chat users=8 end
+17:51:26 mode=ngram4 rep=2 task=chat users=1 start
+ngram4 chat users=1 rep=2: 4/4 ok, 1005 tokens in 53.6s = 18.7 tok/s total
+17:52:20 mode=ngram4 rep=2 task=chat users=1 end
+17:52:20 mode=ngram4 rep=2 task=chat users=4 start
+ngram4 chat users=4 rep=2: 16/16 ok, 3574 tokens in 120.2s = 29.7 tok/s total
+17:54:20 mode=ngram4 rep=2 task=chat users=4 end
+17:54:20 mode=ngram4 rep=2 task=chat users=2 start
+ngram4 chat users=2 rep=2: 8/8 ok, 1593 tokens in 73.3s = 21.7 tok/s total
+17:55:34 mode=ngram4 rep=2 task=chat users=2 end
+17:55:34 mode=ngram4 rep=3 task=summarize users=1 start
+ngram4 summarize users=1 rep=3: 4/4 ok, 545 tokens in 32.6s = 16.7 tok/s total
+17:56:07 mode=ngram4 rep=3 task=summarize users=1 end
+17:56:07 mode=ngram4 rep=3 task=summarize users=8 start
+ngram4 summarize users=8 rep=3: 32/32 ok, 4380 tokens in 84.3s = 52.0 tok/s total
+17:57:31 mode=ngram4 rep=3 task=summarize users=8 end
+17:57:31 mode=ngram4 rep=3 task=summarize users=4 start
+ngram4 summarize users=4 rep=3: 16/16 ok, 2125 tokens in 94.5s = 22.5 tok/s total
+17:59:06 mode=ngram4 rep=3 task=summarize users=4 end
+17:59:06 mode=ngram4 rep=3 task=summarize users=2 start
+ngram4 summarize users=2 rep=3: 8/8 ok, 1030 tokens in 58.3s = 17.7 tok/s total
+18:00:04 mode=ngram4 rep=3 task=summarize users=2 end
+18:00:04 mode=ngram4 rep=3 task=chat users=2 start
+ngram4 chat users=2 rep=3: 8/8 ok, 1816 tokens in 73.8s = 24.6 tok/s total
+18:01:18 mode=ngram4 rep=3 task=chat users=2 end
+18:01:18 mode=ngram4 rep=3 task=chat users=8 start
+ngram4 chat users=8 rep=3: 32/32 ok, 6654 tokens in 109.3s = 60.9 tok/s total
+18:03:07 mode=ngram4 rep=3 task=chat users=8 end
+18:03:07 mode=ngram4 rep=3 task=chat users=1 start
+ngram4 chat users=1 rep=3: 4/4 ok, 792 tokens in 42.4s = 18.7 tok/s total
+18:03:50 mode=ngram4 rep=3 task=chat users=1 end
+18:03:50 mode=ngram4 rep=3 task=chat users=4 start
+ngram4 chat users=4 rep=3: 16/16 ok, 3201 tokens in 134.3s = 23.8 tok/s total
+18:06:04 mode=ngram4 rep=3 task=chat users=4 end
+18:06:04 mode=ngram4 rep=4 task=summarize users=8 start
+ngram4 summarize users=8 rep=4: 32/32 ok, 4490 tokens in 82.8s = 54.2 tok/s total
+18:07:27 mode=ngram4 rep=4 task=summarize users=8 end
+18:07:27 mode=ngram4 rep=4 task=summarize users=2 start
+ngram4 summarize users=2 rep=4: 8/8 ok, 1113 tokens in 62.2s = 17.9 tok/s total
+18:08:30 mode=ngram4 rep=4 task=summarize users=2 end
+18:08:30 mode=ngram4 rep=4 task=summarize users=1 start
+ngram4 summarize users=1 rep=4: 4/4 ok, 533 tokens in 31.7s = 16.8 tok/s total
+18:09:01 mode=ngram4 rep=4 task=summarize users=1 end
+18:09:01 mode=ngram4 rep=4 task=summarize users=4 start
+ngram4 summarize users=4 rep=4: 16/16 ok, 2249 tokens in 92.1s = 24.4 tok/s total
+18:10:34 mode=ngram4 rep=4 task=summarize users=4 end
+18:10:34 mode=ngram4 rep=4 task=chat users=8 start
+ngram4 chat users=8 rep=4: 32/32 ok, 6617 tokens in 96.3s = 68.7 tok/s total
+18:12:10 mode=ngram4 rep=4 task=chat users=8 end
+18:12:10 mode=ngram4 rep=4 task=chat users=2 start
+ngram4 chat users=2 rep=4: 8/8 ok, 1569 tokens in 61.3s = 25.6 tok/s total
+18:13:11 mode=ngram4 rep=4 task=chat users=2 end
+18:13:11 mode=ngram4 rep=4 task=chat users=4 start
+ngram4 chat users=4 rep=4: 16/16 ok, 3086 tokens in 103.9s = 29.7 tok/s total
+18:14:56 mode=ngram4 rep=4 task=chat users=4 end
+18:14:56 mode=ngram4 rep=4 task=chat users=1 start
+ngram4 chat users=1 rep=4: 4/4 ok, 878 tokens in 45.9s = 19.1 tok/s total
+18:15:42 mode=ngram4 rep=4 task=chat users=1 end
+18:15:42 mode=ngram4 rep=5 task=summarize users=8 start
+ngram4 summarize users=8 rep=5: 32/32 ok, 4409 tokens in 86.0s = 51.3 tok/s total
+18:17:08 mode=ngram4 rep=5 task=summarize users=8 end
+18:17:08 mode=ngram4 rep=5 task=summarize users=1 start
+ngram4 summarize users=1 rep=5: 4/4 ok, 535 tokens in 31.4s = 17.1 tok/s total
+18:17:39 mode=ngram4 rep=5 task=summarize users=1 end
+18:17:39 mode=ngram4 rep=5 task=summarize users=4 start
+ngram4 summarize users=4 rep=5: 16/16 ok, 2164 tokens in 95.4s = 22.7 tok/s total
+18:19:15 mode=ngram4 rep=5 task=summarize users=4 end
+18:19:15 mode=ngram4 rep=5 task=summarize users=2 start
+ngram4 summarize users=2 rep=5: 8/8 ok, 1176 tokens in 71.3s = 16.5 tok/s total
+18:20:26 mode=ngram4 rep=5 task=summarize users=2 end
+18:20:26 mode=ngram4 rep=5 task=chat users=2 start
+ngram4 chat users=2 rep=5: 8/8 ok, 1365 tokens in 58.7s = 23.2 tok/s total
+18:21:25 mode=ngram4 rep=5 task=chat users=2 end
+18:21:25 mode=ngram4 rep=5 task=chat users=8 start
+ngram4 chat users=8 rep=5: 32/32 ok, 6769 tokens in 102.1s = 66.3 tok/s total
+18:23:07 mode=ngram4 rep=5 task=chat users=8 end
+18:23:07 mode=ngram4 rep=5 task=chat users=1 start
+ngram4 chat users=1 rep=5: 4/4 ok, 529 tokens in 28.2s = 18.7 tok/s total
+18:23:36 mode=ngram4 rep=5 task=chat users=1 end
+18:23:36 mode=ngram4 rep=5 task=chat users=4 start
+ngram4 chat users=4 rep=5: 16/16 ok, 3238 tokens in 131.6s = 24.6 tok/s total
+18:25:47 mode=ngram4 rep=5 task=chat users=4 end

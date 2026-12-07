@@ -22,8 +22,13 @@ mkdir -p "$OUT"
 
 # Refuse to start if another server or sweep is already running; two sweeps
 # would share one server and spoil each other's timings.
-if pgrep -x llama-server >/dev/null || [ "$(pgrep -fc "bash bench/run_sweep.sh")" -gt 1 ]; then
-  echo "another llama-server or sweep is already running; stop it first" >&2
+exec 9>/tmp/run_sweep.lock
+if ! flock -n 9; then
+  echo "another sweep is already running; stop it first" >&2
+  exit 1
+fi
+if pgrep -x llama-server >/dev/null; then
+  echo "a llama-server is already running; stop it first (pkill llama-server)" >&2
   exit 1
 fi
 

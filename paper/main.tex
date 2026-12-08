@@ -1,0 +1,163 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/}}
+
+\begin{document}
+
+\title{When Does Speculative Decoding Stop Helping?\\
+A Concurrency Study on an 8\,GB Edge Board}
+
+\author{\IEEEauthorblockN{Aditya (last name to be added)}
+\IEEEauthorblockA{Department and university to be added\\
+City, State, USA}}
+
+\maketitle
+
+\begin{abstract}
+Speculative decoding speeds up language model inference by letting a small draft model propose tokens that the large model verifies in one step. Studies on datacenter GPUs report that it stops paying off once about 32 requests run at the same time. We ask where that point lies on a small unified-memory edge board. On an NVIDIA Jetson Orin Nano Super (8\,GB) running Qwen3-4B with a Qwen3-0.6B draft model in llama.cpp, we measure throughput, latency and energy at 1 to 8 concurrent requests for chat and summarization prompts, with 5 repeats per setting. Draft-model speculation is up to 1.43$\times$ faster at light load, but the gain disappears between 5 and 6 concurrent requests for chat and around 4 to 5 for summarization, and at 8 requests it is 0.82$\times$ and 0.66$\times$ as fast as plain decoding. N-gram (prompt lookup) speculation never gave a meaningful speedup on these tasks. A load-aware switch that turns speculation on and off by restarting the server switches correctly, but each switch interrupts service for about a minute, so on a quiet, busy, quiet trace with 3-minute phases it reaches only 0.79$\times$ the throughput of always-plain decoding. A switch with no restart cost would reach an estimated 1.07$\times$. The results suggest that edge deployments should enable speculation only at very low concurrency, and that inference engines need a per-request way to toggle it.
+\end{abstract}
+
+\begin{IEEEkeywords}
+speculative decoding, edge inference, large language models, Jetson, concurrency, llama.cpp
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Running a language model on the device itself keeps user data local, works without a network connection, avoids a network round trip, and has no per-request cloud cost. Small boards such as the NVIDIA Jetson Orin Nano are a common target for this: robots, kiosks, and home or small-office assistants. On such a device, more than one request is often in flight at once. A robot may run a planner, a scene describer and a voice dialog at the same time, an agent may issue several sub-tasks in parallel, and one box may serve a few phones or laptops. In this paper ``users'' therefore means concurrent requests, not necessarily distinct people.
+
+Speculative decoding~\cite{leviathan2023,chen2023} is a popular way to speed up generation. A cheap drafter proposes several tokens and the target model checks them all in one forward pass, so each accepted guess saves a full decoding step. Speculation does not reduce the total amount of computation: the target model still processes every proposed token, the drafter adds work of its own, and rejected tokens are discarded. It pays off because single-request decoding is limited by memory bandwidth, so the GPU has spare compute while it streams the model weights. As more requests are batched together, that spare compute shrinks and speculation turns into overhead. On datacenter GPUs, AgentSpec~\cite{agentspec} reports that speculative decoding becomes slower than plain decoding once the maximum batch size exceeds 32.
+
+An 8\,GB edge board has far less spare compute and memory. We expected the crossover to occur at only 2 to 4 concurrent requests, that n-gram speculation, which needs no second model, would keep helping to higher loads on summarization, and that a simple load-aware switch would match or beat every fixed setting. Our contributions are:
+\begin{itemize}
+\item A measurement of draft-model and n-gram speculation at 1 to 8 concurrent requests on a Jetson Orin Nano Super, with confidence intervals. The draft-model crossover lies between 5 and 6 requests for chat and around 4 to 5 for summarization, about six times lower than the datacenter figure.
+\item Evidence that n-gram speculation gives no meaningful speedup on these tasks, because exact repeats of earlier text are rare.
+\item A working load-aware switch for an inference server that cannot change speculation per request, and a measurement of why it loses: each switch costs about a minute of service, and it would need phases of about 11 minutes to break even.
+\end{itemize}
+All code, raw logs and analysis scripts are public~\cite{repo}.
+
+\section{Background and Related Work}
+
+\textbf{Speculative decoding.} Leviathan et al.~\cite{leviathan2023} and Chen et al.~\cite{chen2023} introduced draft-then-verify decoding that preserves the target model's output distribution. With greedy decoding, as used here, the output is identical to plain decoding. N-gram or prompt lookup decoding~\cite{saxena2023} replaces the draft model with a string match: it searches the prompt and the text generated so far for the most recent few tokens and proposes the tokens that followed them. It costs almost nothing but only helps when the output repeats earlier text.
+
+\textbf{Speculation under load.} Several systems adapt speculation to load on datacenter GPUs. TurboSpec~\cite{turbospec} adjusts the amount of speculation at run time to maximize goodput, and Nightjar~\cite{nightjar} adapts speculation dynamically on RTX 4090, A100 and L20 GPUs. AgentSpec~\cite{agentspec} studies batches of up to 256 agent requests and reports the crossover at a batch size of 32. MagicDec~\cite{magicdec} shows that for long contexts, where the KV cache dominates memory traffic, speculation can help even at large batch sizes. Our prompts are short, so that effect does not apply.
+
+\textbf{Speculation on edge devices.} SLED~\cite{sled} uses edge boards, including the Orin Nano, as drafters for a target model on server GPUs. MemSpec~\cite{memspec} schedules drafting on the same 8\,GB Orin Nano but with a single user. EdgeLoRA~\cite{edgelora} serves 1 to 20 concurrent requests on an Orin Nano but does not use speculation. To our knowledge no prior work measures where speculation stops helping as concurrency grows when the whole job runs on one memory-limited edge board.
+
+\section{Experimental Setup}
+
+\textbf{Hardware.} We use an NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super: six Arm Cortex-A78AE cores, an Ampere GPU, and 8\,GB of LPDDR5 shared by CPU and GPU (7.4\,GiB usable)~\cite{orinsuper}. The board runs Jetson Linux R36.4.7 with CUDA 12.6 in the 25\,W power mode with \texttt{jetson\_clocks} enabled, and boots without the desktop, which raises available memory from about 3.6 to 6.9\,GiB.
+
+\textbf{Models and server.} The target is Qwen3-4B and the drafter Qwen3-0.6B~\cite{qwen3}, both 4-bit \texttt{Q4\_K\_M} GGUF files. We first tried Qwen3-1.7B as the target, but the 0.6B drafter made it slower (0.67$\times$ on a single request), so we moved to the 4B target, where it gave 1.24$\times$. Inference uses llama.cpp's \texttt{llama-server}~\cite{llamacpp} built from commit \texttt{a4e5552} with CUDA for compute capability 8.7. Every run uses 8 parallel slots with a total context of 8192 tokens (1024 per slot), flash attention, and 8-bit KV caches for both models. Three settings were needed to fit both models in memory. Models are loaded with direct I/O (\texttt{-lm dio}) and the page cache is dropped before each start, because file cache was not returned to the GPU and loading failed with out-of-memory errors. The server's host prompt cache is disabled (\texttt{-cram 0}): with its 8\,GB default, it exhausted RAM and swap and froze the board during a first sweep attempt.
+
+\textbf{Modes.} \emph{Plain}: no speculation. \emph{Draft}: the 0.6B drafter (\texttt{--spec-type draft-simple}). \emph{N-gram}: llama.cpp's \texttt{ngram-simple} with default settings (12-token match). Because the default almost never matched, we also ran \emph{ngram4} (4-token match, up to 16 drafted tokens).
+
+\textbf{Workload.} Summarization uses 40 articles from the CNN/DailyMail 3.0.0 test split~\cite{cnndm} (about 420 prompt tokens); chat uses 40 Alpaca instructions without extra input~\cite{alpaca} (about 25 prompt tokens). Thinking mode is disabled. A closed-loop load generator runs $N \in \{1,2,3,4,5,6,8\}$ users; each sends 4 requests one after another, streaming, with temperature 0, at most 256 output tokens, and prompt caching off. Each setting is repeated 5 times, in shuffled order of user counts within a server session. Users 3, 5 and 6 come from a second sweep with plain and draft only, under the same settings; each speedup compares runs from the same sweep.
+
+\textbf{Metrics.} We report total generated tokens per second (all users' output tokens divided by the run's wall time), mean and 95th percentile latency, time to first token, draft acceptance rate, and energy per token from board input power (\texttt{tegrastats} \texttt{VDD\_IN}, sampled every 100\,ms). Speedup is the ratio of a mode's throughput to plain decoding in the same repeat. Intervals are 95\% confidence intervals from the $t$ distribution over repeats. We call a mode \emph{faster} or \emph{slower} only when the whole interval lies on one side of 1.0 and the mean differs from 1.0 by at least 3\%.
+
+\section{Results}
+
+\subsection{Draft-model speculation}
+
+\begin{table}[t]
+\caption{Draft-model speedup over plain decoding (mean $\pm$ 95\% CI, 5 repeats). Bold: clearly faster; italic: clearly slower.}
+\label{tab:speedup}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Users & Chat & Summarization \\
+\midrule
+1 & \textbf{1.24 $\pm$ 0.11} & \textbf{1.12 $\pm$ 0.04} \\
+2 & 1.33 $\pm$ 0.52 & 1.18 $\pm$ 0.21 \\
+3 & \textbf{1.43 $\pm$ 0.41} & 1.23 $\pm$ 0.26 \\
+4 & \textbf{1.16 $\pm$ 0.16} & 0.99 $\pm$ 0.18 \\
+5 & 1.20 $\pm$ 0.37 & 1.02 $\pm$ 0.09 \\
+6 & \emph{0.94 $\pm$ 0.04} & 0.92 $\pm$ 0.17 \\
+8 & \emph{0.82 $\pm$ 0.07} & \emph{0.66 $\pm$ 0.04} \\
+\midrule
+Acceptance & 0.51 to 0.53 & 0.45 to 0.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_speedup.png}
+\caption{Speedup over plain decoding versus concurrent users (mean and 95\% CI). The dashed line marks no change.}
+\label{fig:speedup}
+\end{figure}
+
+Table~\ref{tab:speedup} and Fig.~\ref{fig:speedup} show the main result. For chat, the drafter is clearly faster up to 4 users (1.16$\times$ to 1.43$\times$), within noise at 5 users, and clearly slower from 6 users (0.94$\times$) and at 8 (0.82$\times$). For summarization the gain is smaller and fades earlier: 1.12$\times$ at one user, about 1.0$\times$ at 4 and 5 users, and 0.66$\times$ at 8. The crossover therefore lies between 5 and 6 concurrent requests for chat and around 4 to 5 for summarization. This is somewhat above our hypothesis of 2 to 4, but about six times lower than the batch size of 32 reported for datacenter GPUs~\cite{agentspec}.
+
+Summaries gain less even though the summarization prompts give the drafter source text to copy from. The drafter's acceptance rate was lower on summaries (about 46\%) than on chat (about 52\%), and the longer prompts (about 420 tokens) take prefill time that speculation cannot shorten.
+
+Energy follows throughput. Where the drafter is faster it also uses less energy per token, for example 0.77 versus 1.05\,J per token for chat at one user, partly because board power was lower (17.5 versus 19.5\,W). At 8 users the drafter costs more energy per token: 0.28 versus 0.26\,J for chat and 0.42 versus 0.31\,J for summarization.
+
+\subsection{N-gram speculation}
+
+With default settings, n-gram speculation was never clearly faster or slower than plain decoding at any load (0.96$\times$ to 1.02$\times$), and only 0 to 10\% of its proposals were accepted. A 12-token exact match rarely occurs in chat answers or abstractive summaries. The mode itself works: in a single-request smoke test where the model had to copy a paragraph word for word, it reached 120.4 tokens/s on the 1.7B model, against 43.5 tokens/s for plain decoding of a short question. With a 4-token match (ngram4), acceptance rose only to about 9 to 10\%. It was 1.04$\times$ faster for summarization at one user, gave no clear difference at 2 and 4 users, and was clearly slower at 8 users (0.86$\times$ chat, 0.89$\times$ summarization). The hypothesis that n-gram speculation keeps helping at higher loads on summarization is not supported. The ngram4 runs were recorded two days after the plain baseline, with the same settings.
+
+\subsection{Why the edge crossover is low}
+
+Single-request decoding of the 4B model takes about 54\,ms per token step. A raw batch benchmark of the same model and settings (\texttt{llama-batched-bench}, 128-token prompts, 128 generated tokens) shows that decoding 8 requests together takes only 59\,ms per step, so total generation throughput rises more than sevenfold (18.4 to 134.7 tokens/s). The board can therefore absorb extra tokens per step almost for free at low load, which is the headroom speculation uses. With 5 to 8 requests, that headroom is consumed by real requests, while verification of rejected draft tokens and the drafter's own forward passes still cost time.
+
+\textbf{A server-side slowdown at mid load.} Through \texttt{llama-server}, plain decoding took 96 to 119\,ms per step at 3 to 6 chat users but 69\,ms at 8, and the same pattern appears for summarization (156 to 171\,ms at 3 to 6, 112\,ms at 8). The raw benchmark shows no such dip (51 to 63\,ms per step for 1 to 8 requests). The slowdown therefore comes from the server's handling of a partly filled set of slots, not from the GPU kernels. The server logs show no CUDA graph re-allocations, so graph rebuilding is not the cause. We did not identify the mechanism. Because plain and draft modes run through the same server, the speedups remain comparable, but the absolute throughput at 3 to 6 users is lower than the hardware allows.
+
+\section{Load-Aware Switch}
+
+\textbf{Design.} The best fixed mode depends on load, and load changes over time, so we built a switch: a small HTTP proxy in front of \texttt{llama-server} that counts active requests (running plus waiting) once per second. If the count stays at or below a threshold of 4 for 10\,s, it selects draft mode; above 4, plain mode. The pinned llama.cpp version offers no per-request control of speculation, so a switch closes the admission gate, lets running requests finish, stops the server, drops the page cache, restarts in the other mode, waits until it is healthy, and reopens the gate.
+
+\textbf{Test.} A chat trace runs 1 user for 180\,s, 8 users for 180\,s, then 1 user for 180\,s, closed loop. We compare always-plain, always-draft and the switch, with 3 repeats each (1{,}054 requests, none failed).
+
+\begin{table}[t]
+\caption{Quiet, busy, quiet chat trace (mean $\pm$ 95\% CI, 3 repeats).}
+\label{tab:switch}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Tokens/s & vs plain & p95 latency (s) \\
+\midrule
+Always plain & 48.9 $\pm$ 2.1 & 1.00$\times$ & 18.6 $\pm$ 0.4 \\
+Always draft & 39.6 $\pm$ 1.1 & 0.81$\times$ & 31.1 $\pm$ 0.6 \\
+Switch & 38.8 $\pm$ 1.4 & 0.79$\times$ & 58.6 $\pm$ 8.8 \\
+\midrule
+Ideal switch (est.) & 52.1 & 1.07$\times$ & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_switch.png}
+\caption{Throughput over the trace in 10\,s bins, averaged over 3 repeats. The shaded region is the 8-user phase. The switch drops to zero twice, once per server restart.}
+\label{fig:switch}
+\end{figure}
+
+\textbf{Results.} The switch fired as intended in every repeat: 13 to 16\,s after the busy phase began it moved to plain mode, and shortly after the busy phase ended it moved back to draft. Each switch spent on average 16.6\,s draining running requests and 42.5\,s restarting, during which nothing was served (Fig.~\ref{fig:switch}). As Table~\ref{tab:switch} shows, the switch finished at 0.79$\times$ the throughput of always-plain, slightly below always-draft, and with a much worse tail: the 95th percentile time to first token was 44.5\,s, against about 1\,s for the fixed policies.
+
+The per-phase rates explain this. In the quiet phases the drafter was 1.26$\times$ faster (23.3 versus 18.5 tokens/s), but in the busy phase plain decoding was far ahead (104 versus 70 tokens/s), and the busy phase produces most of the tokens. Always-plain therefore wins the trace overall. An ideal switch with no cost, estimated by joining the best fixed policy for each phase, would reach 52.1 tokens/s (1.07$\times$). A simple model using the measured rates, the 10\,s hold, the drain time and the restart time predicts 0.82$\times$ at 180\,s phases (measured: 0.79$\times$) and break-even with always-plain only when each phase lasts about 11 minutes. An earlier estimate from sweep data alone predicted 0.90$\times$, because it ignored the drain time and used lower 8-user throughput from runs where users finished at different times.
+
+\section{Discussion and Limitations}
+
+\textbf{Implications.} On an 8\,GB edge board, speculation is worth enabling for one to a few concurrent requests and should be off beyond about five. The datacenter rule of thumb does not transfer. Load-aware switching is sound in principle, worth about 7\% here, but only if switching is cheap. Engines aimed at edge devices would benefit from a per-request or per-batch speculation setting so the drafter can stay loaded and simply be skipped under load.
+
+\textbf{Hypotheses.} H1 (crossover at 2 to 4 users) is partly supported: the crossover is low, but closer to 4 to 6. H2 (n-gram helps to higher loads on summarization) is not supported. H3 (a threshold switch matches or beats fixed settings) is not supported for a restart-based switch.
+
+\textbf{Limitations.} We used one board, one model pair, one llama.cpp version and two task types, with greedy decoding and short outputs (at most 256 tokens). Closed-loop users finish at different times, which widens confidence intervals at 2 to 5 users. The server-side slowdown at 3 to 6 users lowers absolute throughput there and may shift the crossover; its cause is unknown. The ngram4 runs used a plain baseline recorded two days earlier. The switch was tested with one threshold, one hold time and one traffic pattern.
+
+\section{Conclusion}
+
+On a Jetson Orin Nano Super with Qwen3-4B and a Qwen3-0.6B drafter, draft-model speculation is up to 1.43$\times$ faster at light load but stops helping between 4 and 6 concurrent requests, about six times earlier than on datacenter GPUs. N-gram speculation gave no meaningful gain on chat or summarization. A restart-based load-aware switch works but loses about a minute per switch, which outweighs its benefit unless load changes less often than about every 11 minutes. Future work should test switching without restarts, other drafter sizes, and the cause of the server's mid-load slowdown.
+
+\section*{Use of AI Tools}
+An AI assistant (Claude, Anthropic) was used to help plan the study, write the benchmark and analysis scripts, analyze results and draft this paper. The author ran all experiments on the hardware, reviewed the code and text, and is responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

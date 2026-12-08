@@ -146,6 +146,8 @@ Write sections 3 and 4 first, since they come straight from the results.
 
 **Done when:** a full draft PDF is in `paper/`.
 
+**Status:** first full draft written in LaTeX with the IEEE conference template (`paper/main.tex`, `paper/refs.bib`, built PDF `paper/main.pdf`, 4 pages). Figures are read from `results/`. Author name and affiliation are placeholders.
+
 **GitHub update:** commit the LaTeX source and PDF.
 
 ---

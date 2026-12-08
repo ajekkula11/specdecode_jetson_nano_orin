@@ -34,7 +34,7 @@ Users 3, 5 and 6 come from a second sweep (2026-12-07, plain and draft only, sam
 
 Crossover: for chat, draft is clearly faster up to 4 users and clearly slower from 6, so the crossover is **between 5 and 6 users**. For summarization the gain is smaller and fades earlier: the speedup is about 1.0x at 4 and 5 users and clearly below 1 at 8, so the crossover is **around 4 to 5 users**.
 
-**N-gram (`ngram-simple`, default settings):** no clear speedup or slowdown at any user count. Acceptance was 0 to 10%: the default needs a 12-token exact match, and summaries rarely copy 12 tokens in a row. In the smoke test, a word-for-word copy prompt gave 2.95x, so the mode works when text is copied exactly.
+**N-gram (`ngram-simple`, default settings):** no clear speedup or slowdown at any user count. Acceptance was 0 to 10%: the default needs a 12-token exact match, and summaries rarely copy 12 tokens in a row. In the smoke test (1.7B model, single request), a word-for-word copy prompt reached 120.4 tokens/s against 43.5 for plain decoding of a short question, so the mode works when text is copied exactly.
 
 **Tuned n-gram (`ngram4`: 4-token match, 16-token draft), rerun 2026-12-06:** acceptance rose to about 9 to 10%. Same pattern as the draft model, but smaller: 1.04x at 1 user on summaries (clearly faster), no clear difference at 2 and 4 users, and clearly slower at 8 users (0.86x chat, 0.89x summaries). Its speedups use the plain-decoding runs from the main sweep as the baseline, recorded two days earlier with the same settings.
 

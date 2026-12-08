@@ -24,10 +24,15 @@ Generated with `python3 analysis/analyze.py`.
 |---|---|---|
 | 1 | 1.24x (faster) | 1.12x (faster) |
 | 2 | 1.33x (CI too wide to call) | 1.18x (CI too wide to call) |
+| 3 | 1.43x (faster) | 1.23x (CI too wide to call) |
 | 4 | 1.16x (faster) | 0.99x (no difference) |
+| 5 | 1.20x (CI too wide to call) | 1.02x (no difference) |
+| 6 | 0.94x (slower) | 0.92x (CI too wide to call) |
 | 8 | 0.82x (slower) | 0.66x (slower) |
 
-Crossover: between 4 and 8 users for chat, between 2 and 8 users for summarization (most likely near 4, where the speedup is 0.99x).
+Users 3, 5 and 6 come from a second sweep (2026-12-07, plain and draft only, same settings; speedups compare runs from the same sweep).
+
+Crossover: for chat, draft is clearly faster up to 4 users and clearly slower from 6, so the crossover is **between 5 and 6 users**. For summarization the gain is smaller and fades earlier: the speedup is about 1.0x at 4 and 5 users and clearly below 1 at 8, so the crossover is **around 4 to 5 users**.
 
 **N-gram (`ngram-simple`, default settings):** no clear speedup or slowdown at any user count. Acceptance was 0 to 10%: the default needs a 12-token exact match, and summaries rarely copy 12 tokens in a row. In the smoke test, a word-for-word copy prompt gave 2.95x, so the mode works when text is copied exactly.
 
@@ -49,6 +54,6 @@ Cross-checks with the sweep: draft at 1 user is 1.26x here and 1.24x in the swee
 
 ## Things to note in the paper
 
-- **4-user dip.** Plain decoding at 4 users is slower per user than at 8 users (chat: 32 vs 72 tokens/s total; per decode step about 125 ms at 4 users vs about 111 ms at 8). Likely a GPU kernel choice in llama.cpp for mid-size batches; not investigated. It affects every mode equally, so speedups are still comparable.
+- **Mid-load slowdown in llama-server** (see [dip_check.md](dip_check.md)). Through the server, plain decoding takes about 96 to 119 ms per step at 3 to 6 users (chat) but 69 ms at 8. A raw benchmark of the same model (`llama-batched-bench`) shows no such dip (51 to 63 ms per step at 1 to 8 requests), so the GPU kernels are not the cause; it comes from how the server handles a partly filled set of slots. Mechanism not investigated. Draft and plain both run through the same server, so speedups are still comparable.
 - **Wide CIs at 2 and 4 users** come from closed-loop timing: output lengths vary, so users finish at different times.
 - The first sweep attempt crashed from memory exhaustion (the server's 8 GB host prompt cache); fixed with `-cram 0`. Those partial results are not used.

@@ -242,8 +242,10 @@ def plot(summary, tasks, out):
             if key == "speedup":
                 ax.axhline(1.0, color="black", lw=0.8, ls="--")
             ax.set_xscale("log", base=2)
-            ax.set_xticks([1, 2, 4, 8])
-            ax.set_xticklabels(["1", "2", "4", "8"])
+            levels = sorted({r["users"] for r in summary})
+            ax.set_xticks(levels)
+            ax.set_xticklabels([str(u) for u in levels])
+            ax.minorticks_off()
             ax.set_xlabel("Concurrent users")
             ax.set_title(task)
             ax.grid(alpha=0.3)

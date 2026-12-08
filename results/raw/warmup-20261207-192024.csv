@@ -1,0 +1,3 @@
+mode,task,users,rep,user,req,prompt_id,t_start,ttft_s,latency_s,prompt_n,predicted_n,predicted_ms,draft_n,draft_n_accepted,ok,error
+warmup,chat,1,0,0,0,chat00,1796700064.743,0.6505,14.1417,24,256,13844.473,0,0,1,
+warmup,chat,1,0,0,0,chat00,1796703240.812,0.5883,11.7114,24,256,11361.986,312,151,1,

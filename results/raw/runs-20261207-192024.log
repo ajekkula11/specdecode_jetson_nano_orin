@@ -1,0 +1,180 @@
+19:21:18 mode=none rep=1 task=summarize users=6 start
+none summarize users=6 rep=1: 24/24 ok, 3220 tokens in 95.7s = 33.6 tok/s total
+19:22:54 mode=none rep=1 task=summarize users=6 end
+19:22:54 mode=none rep=1 task=summarize users=5 start
+none summarize users=5 rep=1: 20/20 ok, 2773 tokens in 123.7s = 22.4 tok/s total
+19:24:58 mode=none rep=1 task=summarize users=5 end
+19:24:58 mode=none rep=1 task=summarize users=3 start
+none summarize users=3 rep=1: 12/12 ok, 1614 tokens in 96.5s = 16.7 tok/s total
+19:26:35 mode=none rep=1 task=summarize users=3 end
+19:26:35 mode=none rep=1 task=chat users=5 start
+none chat users=5 rep=1: 20/20 ok, 4307 tokens in 91.6s = 47.0 tok/s total
+19:28:07 mode=none rep=1 task=chat users=5 end
+19:28:07 mode=none rep=1 task=chat users=6 start
+none chat users=6 rep=1: 24/24 ok, 5258 tokens in 96.2s = 54.6 tok/s total
+19:29:43 mode=none rep=1 task=chat users=6 end
+19:29:43 mode=none rep=1 task=chat users=3 start
+none chat users=3 rep=1: 12/12 ok, 2674 tokens in 106.9s = 25.0 tok/s total
+19:31:30 mode=none rep=1 task=chat users=3 end
+19:31:30 mode=none rep=2 task=summarize users=6 start
+none summarize users=6 rep=2: 24/24 ok, 3283 tokens in 110.5s = 29.7 tok/s total
+19:33:21 mode=none rep=2 task=summarize users=6 end
+19:33:21 mode=none rep=2 task=summarize users=3 start
+none summarize users=3 rep=2: 12/12 ok, 1725 tokens in 83.5s = 20.7 tok/s total
+19:34:44 mode=none rep=2 task=summarize users=3 end
+19:34:44 mode=none rep=2 task=summarize users=5 start
+none summarize users=5 rep=2: 20/20 ok, 2743 tokens in 106.5s = 25.8 tok/s total
+19:36:31 mode=none rep=2 task=summarize users=5 end
+19:36:31 mode=none rep=2 task=chat users=5 start
+none chat users=5 rep=2: 20/20 ok, 4451 tokens in 111.1s = 40.1 tok/s total
+19:38:22 mode=none rep=2 task=chat users=5 end
+19:38:22 mode=none rep=2 task=chat users=3 start
+none chat users=3 rep=2: 12/12 ok, 2549 tokens in 114.3s = 22.3 tok/s total
+19:40:16 mode=none rep=2 task=chat users=3 end
+19:40:16 mode=none rep=2 task=chat users=6 start
+none chat users=6 rep=2: 24/24 ok, 4771 tokens in 108.3s = 44.1 tok/s total
+19:42:05 mode=none rep=2 task=chat users=6 end
+19:42:05 mode=none rep=3 task=summarize users=3 start
+none summarize users=3 rep=3: 12/12 ok, 1560 tokens in 72.2s = 21.6 tok/s total
+19:43:17 mode=none rep=3 task=summarize users=3 end
+19:43:17 mode=none rep=3 task=summarize users=6 start
+none summarize users=6 rep=3: 24/24 ok, 3286 tokens in 89.8s = 36.6 tok/s total
+19:44:47 mode=none rep=3 task=summarize users=6 end
+19:44:47 mode=none rep=3 task=summarize users=5 start
+none summarize users=5 rep=3: 20/20 ok, 2738 tokens in 99.3s = 27.6 tok/s total
+19:46:26 mode=none rep=3 task=summarize users=5 end
+19:46:26 mode=none rep=3 task=chat users=6 start
+none chat users=6 rep=3: 24/24 ok, 4848 tokens in 109.9s = 44.1 tok/s total
+19:48:16 mode=none rep=3 task=chat users=6 end
+19:48:17 mode=none rep=3 task=chat users=3 start
+none chat users=3 rep=3: 12/12 ok, 2692 tokens in 119.2s = 22.6 tok/s total
+19:50:16 mode=none rep=3 task=chat users=3 end
+19:50:16 mode=none rep=3 task=chat users=5 start
+none chat users=5 rep=3: 20/20 ok, 3811 tokens in 137.5s = 27.7 tok/s total
+19:52:33 mode=none rep=3 task=chat users=5 end
+19:52:33 mode=none rep=4 task=summarize users=6 start
+none summarize users=6 rep=4: 24/24 ok, 3292 tokens in 109.5s = 30.1 tok/s total
+19:54:23 mode=none rep=4 task=summarize users=6 end
+19:54:23 mode=none rep=4 task=summarize users=5 start
+none summarize users=5 rep=4: 20/20 ok, 2787 tokens in 100.4s = 27.8 tok/s total
+19:56:04 mode=none rep=4 task=summarize users=5 end
+19:56:04 mode=none rep=4 task=summarize users=3 start
+none summarize users=3 rep=4: 12/12 ok, 1675 tokens in 93.6s = 17.9 tok/s total
+19:57:37 mode=none rep=4 task=summarize users=3 end
+19:57:37 mode=none rep=4 task=chat users=5 start
+none chat users=5 rep=4: 20/20 ok, 3910 tokens in 123.1s = 31.8 tok/s total
+19:59:41 mode=none rep=4 task=chat users=5 end
+19:59:41 mode=none rep=4 task=chat users=3 start
+none chat users=3 rep=4: 12/12 ok, 2034 tokens in 94.7s = 21.5 tok/s total
+20:01:15 mode=none rep=4 task=chat users=3 end
+20:01:15 mode=none rep=4 task=chat users=6 start
+none chat users=6 rep=4: 24/24 ok, 4931 tokens in 100.2s = 49.2 tok/s total
+20:02:56 mode=none rep=4 task=chat users=6 end
+20:02:56 mode=none rep=5 task=summarize users=6 start
+none summarize users=6 rep=5: 24/24 ok, 3326 tokens in 109.7s = 30.3 tok/s total
+20:04:46 mode=none rep=5 task=summarize users=6 end
+20:04:46 mode=none rep=5 task=summarize users=3 start
+none summarize users=3 rep=5: 12/12 ok, 1747 tokens in 105.6s = 16.6 tok/s total
+20:06:31 mode=none rep=5 task=summarize users=3 end
+20:06:31 mode=none rep=5 task=summarize users=5 start
+none summarize users=5 rep=5: 20/20 ok, 2759 tokens in 111.0s = 24.9 tok/s total
+20:08:22 mode=none rep=5 task=summarize users=5 end
+20:08:22 mode=none rep=5 task=chat users=3 start
+none chat users=3 rep=5: 12/12 ok, 2382 tokens in 88.0s = 27.1 tok/s total
+20:09:51 mode=none rep=5 task=chat users=3 end
+20:09:51 mode=none rep=5 task=chat users=5 start
+none chat users=5 rep=5: 20/20 ok, 4197 tokens in 92.5s = 45.4 tok/s total
+20:11:23 mode=none rep=5 task=chat users=5 end
+20:11:23 mode=none rep=5 task=chat users=6 start
+none chat users=6 rep=5: 24/24 ok, 5203 tokens in 106.0s = 49.1 tok/s total
+20:13:09 mode=none rep=5 task=chat users=6 end
+20:14:12 mode=draft rep=1 task=summarize users=6 start
+draft summarize users=6 rep=1: 24/24 ok, 3160 tokens in 112.7s = 28.0 tok/s total
+20:16:05 mode=draft rep=1 task=summarize users=6 end
+20:16:05 mode=draft rep=1 task=summarize users=3 start
+draft summarize users=3 rep=1: 12/12 ok, 1619 tokens in 74.0s = 21.9 tok/s total
+20:17:19 mode=draft rep=1 task=summarize users=3 end
+20:17:19 mode=draft rep=1 task=summarize users=5 start
+draft summarize users=5 rep=1: 20/20 ok, 2651 tokens in 106.9s = 24.8 tok/s total
+20:19:06 mode=draft rep=1 task=summarize users=5 end
+20:19:06 mode=draft rep=1 task=chat users=6 start
+draft chat users=6 rep=1: 24/24 ok, 5219 tokens in 102.8s = 50.8 tok/s total
+20:20:49 mode=draft rep=1 task=chat users=6 end
+20:20:49 mode=draft rep=1 task=chat users=3 start
+draft chat users=3 rep=1: 12/12 ok, 2674 tokens in 81.1s = 33.0 tok/s total
+20:22:10 mode=draft rep=1 task=chat users=3 end
+20:22:10 mode=draft rep=1 task=chat users=5 start
+draft chat users=5 rep=1: 20/20 ok, 4353 tokens in 97.4s = 44.7 tok/s total
+20:23:48 mode=draft rep=1 task=chat users=5 end
+20:23:48 mode=draft rep=2 task=summarize users=6 start
+draft summarize users=6 rep=2: 24/24 ok, 3303 tokens in 118.4s = 27.9 tok/s total
+20:25:46 mode=draft rep=2 task=summarize users=6 end
+20:25:46 mode=draft rep=2 task=summarize users=5 start
+draft summarize users=5 rep=2: 20/20 ok, 2785 tokens in 116.5s = 23.9 tok/s total
+20:27:43 mode=draft rep=2 task=summarize users=5 end
+20:27:43 mode=draft rep=2 task=summarize users=3 start
+draft summarize users=3 rep=2: 12/12 ok, 1677 tokens in 74.1s = 22.6 tok/s total
+20:28:57 mode=draft rep=2 task=summarize users=3 end
+20:28:57 mode=draft rep=2 task=chat users=6 start
+draft chat users=6 rep=2: 24/24 ok, 4742 tokens in 119.6s = 39.6 tok/s total
+20:30:57 mode=draft rep=2 task=chat users=6 end
+20:30:57 mode=draft rep=2 task=chat users=3 start
+draft chat users=3 rep=2: 12/12 ok, 2557 tokens in 98.3s = 26.0 tok/s total
+20:32:35 mode=draft rep=2 task=chat users=3 end
+20:32:35 mode=draft rep=2 task=chat users=5 start
+draft chat users=5 rep=2: 20/20 ok, 4482 tokens in 108.2s = 41.4 tok/s total
+20:34:23 mode=draft rep=2 task=chat users=5 end
+20:34:23 mode=draft rep=3 task=summarize users=6 start
+draft summarize users=6 rep=3: 24/24 ok, 3299 tokens in 119.6s = 27.6 tok/s total
+20:36:23 mode=draft rep=3 task=summarize users=6 end
+20:36:23 mode=draft rep=3 task=summarize users=5 start
+draft summarize users=5 rep=3: 20/20 ok, 2733 tokens in 102.1s = 26.8 tok/s total
+20:38:05 mode=draft rep=3 task=summarize users=5 end
+20:38:05 mode=draft rep=3 task=summarize users=3 start
+draft summarize users=3 rep=3: 12/12 ok, 1562 tokens in 75.5s = 20.7 tok/s total
+20:39:21 mode=draft rep=3 task=summarize users=3 end
+20:39:21 mode=draft rep=3 task=chat users=5 start
+draft chat users=5 rep=3: 20/20 ok, 3871 tokens in 85.7s = 45.2 tok/s total
+20:40:47 mode=draft rep=3 task=chat users=5 end
+20:40:47 mode=draft rep=3 task=chat users=6 start
+draft chat users=6 rep=3: 24/24 ok, 4896 tokens in 115.6s = 42.4 tok/s total
+20:42:43 mode=draft rep=3 task=chat users=6 end
+20:42:43 mode=draft rep=3 task=chat users=3 start
+draft chat users=3 rep=3: 12/12 ok, 2710 tokens in 90.2s = 30.0 tok/s total
+20:44:13 mode=draft rep=3 task=chat users=3 end
+20:44:13 mode=draft rep=4 task=summarize users=3 start
+draft summarize users=3 rep=4: 12/12 ok, 1674 tokens in 73.8s = 22.7 tok/s total
+20:45:27 mode=draft rep=4 task=summarize users=3 end
+20:45:27 mode=draft rep=4 task=summarize users=5 start
+draft summarize users=5 rep=4: 20/20 ok, 2781 tokens in 101.1s = 27.5 tok/s total
+20:47:08 mode=draft rep=4 task=summarize users=5 end
+20:47:08 mode=draft rep=4 task=summarize users=6 start
+draft summarize users=6 rep=4: 24/24 ok, 3266 tokens in 114.8s = 28.4 tok/s total
+20:49:03 mode=draft rep=4 task=summarize users=6 end
+20:49:03 mode=draft rep=4 task=chat users=3 start
+draft chat users=3 rep=4: 12/12 ok, 2044 tokens in 47.5s = 43.0 tok/s total
+20:49:51 mode=draft rep=4 task=chat users=3 end
+20:49:51 mode=draft rep=4 task=chat users=5 start
+draft chat users=5 rep=4: 20/20 ok, 3878 tokens in 88.2s = 44.0 tok/s total
+20:51:19 mode=draft rep=4 task=chat users=5 end
+20:51:19 mode=draft rep=4 task=chat users=6 start
+draft chat users=6 rep=4: 24/24 ok, 4898 tokens in 100.7s = 48.6 tok/s total
+20:53:00 mode=draft rep=4 task=chat users=6 end
+20:53:00 mode=draft rep=5 task=summarize users=5 start
+draft summarize users=5 rep=5: 20/20 ok, 2788 tokens in 103.8s = 26.9 tok/s total
+20:54:44 mode=draft rep=5 task=summarize users=5 end
+20:54:44 mode=draft rep=5 task=summarize users=6 start
+draft summarize users=6 rep=5: 24/24 ok, 3358 tokens in 99.6s = 33.7 tok/s total
+20:56:23 mode=draft rep=5 task=summarize users=6 end
+20:56:23 mode=draft rep=5 task=summarize users=3 start
+draft summarize users=3 rep=5: 12/12 ok, 1696 tokens in 68.3s = 24.8 tok/s total
+20:57:32 mode=draft rep=5 task=summarize users=3 end
+20:57:32 mode=draft rep=5 task=chat users=3 start
+draft chat users=3 rep=5: 12/12 ok, 2399 tokens in 66.2s = 36.2 tok/s total
+20:58:38 mode=draft rep=5 task=chat users=3 end
+20:58:38 mode=draft rep=5 task=chat users=5 start
+draft chat users=5 rep=5: 20/20 ok, 4161 tokens in 92.0s = 45.2 tok/s total
+21:00:10 mode=draft rep=5 task=chat users=5 end
+21:00:10 mode=draft rep=5 task=chat users=6 start
+draft chat users=6 rep=5: 24/24 ok, 5061 tokens in 109.9s = 46.0 tok/s total
+21:02:00 mode=draft rep=5 task=chat users=6 end

@@ -108,7 +108,7 @@ On the Mac, in one notebook or script (`analysis/analyze.py`):
 
 ---
 
-## Step 6. Load-aware switch
+## Step 6. Load-aware switch ✅
 
 Keep it to one rule: **if active requests are at or below the crossover count, use speculation; above it, turn speculation off.** The threshold comes straight from Step 5. No offline lookup table and no learning.
 
@@ -122,6 +122,8 @@ Test: one traffic trace that goes 1 user for 3 minutes, 8 users for 3 minutes, 1
 **Done when:** the switch has a results table against the three fixed settings.
 
 **Status:** option 1 is not available in the pinned build, so the switch restarts the server (option 2, about 35 to 42 s per restart). A first estimate from sweep data is in [results/switch_sim.md](results/switch_sim.md). The real switch is `bench/switch_proxy.py` (threshold 4, 10 s hold), driven by `bench/trace.py` through `bench/run_switch_test.sh`. To keep the run near 1.5 hours it uses 3 repeats and compares the switch with always none and always draft only, since n-gram never clearly helped at any load.
+
+**Result:** the switch works but loses: 0.79x of always plain over the whole trace (always draft 0.81x), because each switch serves nothing for about a minute. Break-even needs phases of about 11 minutes. Details in [results/switch_test.md](results/switch_test.md).
 
 **GitHub update:** commit the proxy, trace script, and results.
 

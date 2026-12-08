@@ -35,6 +35,18 @@ Crossover: between 4 and 8 users for chat, between 2 and 8 users for summarizati
 
 **Energy per token:** draft mode uses less energy per token wherever it is faster (for example 0.77 vs 1.05 J/token, chat, 1 user) and more at 8 users.
 
+**Load-aware switch (Step 6), measured 2026-12-06:** full table in [switch_test.md](switch_test.md), timeline in `fig_switch.png`. Traffic: 1 user for 3 min, 8 users for 3 min, 1 user for 3 min, 3 repeats per policy, 1,054 requests, 0 failed.
+
+| Policy | Tokens/s (whole trace) | vs always plain | p95 latency (s) |
+|---|---|---|---|
+| always plain | 48.9 ± 2.1 | 1.00x | 18.6 |
+| always draft | 39.6 ± 1.1 | 0.81x | 31.1 |
+| switch | 38.8 ± 1.4 | 0.79x | 58.6 |
+
+The switch fired correctly every time (about 13 s after the load changed, then about 17 s draining and 42 s restarting), but each switch serves nothing for about a minute. With 3-minute phases that cost wipes out the gain, so the switch ends up no better than always draft and worse than always plain. An ideal switch with no restart cost would reach about 1.07x of always plain. A simple model built from the measured rates predicts 0.82x at 3-minute phases (measured 0.79x) and break-even with always plain only at phases of about 11 minutes. The busy phase dominates the total tokens, which is why always plain wins the whole trace even though draft is 1.26x faster in the quiet phases.
+
+Cross-checks with the sweep: draft at 1 user is 1.26x here and 1.24x in the sweep. Plain at 8 users is about 104 tokens/s here and 72 in the sweep, because the sweep's fixed request count includes a tail where fewer than 8 users are still running, while the trace holds 8 users steady.
+
 ## Things to note in the paper
 
 - **4-user dip.** Plain decoding at 4 users is slower per user than at 8 users (chat: 32 vs 72 tokens/s total; per decode step about 125 ms at 4 users vs about 111 ms at 8). Likely a GPU kernel choice in llama.cpp for mid-size batches; not investigated. It affects every mode equally, so speedups are still comparable.

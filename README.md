@@ -2,7 +2,7 @@
 
 End-of-semester research project (Research Methods). The project measures speculative decoding with several concurrent users on one NVIDIA Jetson Orin Nano Super (8 GB unified memory), finds the user count where it stops helping, and tests a simple load-based on/off switch.
 
-Status: **Steps 4 and 5 done**: full sweep (120 runs) and analysis in [results/](results/README.md). Draft-model speculation helps up to about 4 users and slows things down at 8. Step 6 in progress: the restarting switch (`bench/switch_proxy.py`) and its test (`bench/run_switch_test.sh`) are ready to run on the board. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
+Status: **Steps 4, 5 and 6 done**: full sweep (120 runs), analysis, and the load-aware switch test, all in [results/](results/README.md). Draft-model speculation helps up to about 4 users and slows things down at 8. A switch that restarts the server to turn speculation on and off works, but each switch costs about a minute, so on 3-minute quiet and busy periods it is slower than leaving speculation off (0.79x). Next: Step 7, the paper. See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
 
 ## Research question
 

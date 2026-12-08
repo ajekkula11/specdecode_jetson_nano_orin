@@ -1,0 +1,8 @@
+t,event,mode,active,seconds
+1796629032.058,start,draft,0,45.44
+1796629285.958,switch,none,8,drain 21.8 + restart 38.9
+1796629473.521,switch,draft,4,drain 13.2 + restart 45.2
+1796629863.936,switch,none,8,drain 19.2 + restart 38.9
+1796630060.495,switch,draft,4,drain 19.7 + restart 45.7
+1796630460.663,switch,none,8,drain 26.0 + restart 40.8
+1796630647.535,switch,draft,1,drain 0.0 + restart 45.7

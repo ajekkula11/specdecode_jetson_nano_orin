@@ -1,0 +1,27 @@
+22:37:46 policy=none rep=1 start
+{"policy": "none", "rep": 1, "ok": 135, "failed": 0, "tokens": 28419, "wall_s": 588.8, "tok_per_s": 48.3}
+22:47:35 policy=none rep=1 end
+22:47:35 policy=none rep=2 start
+{"policy": "none", "rep": 2, "ok": 134, "failed": 0, "tokens": 28320, "wall_s": 568.1, "tok_per_s": 49.9}
+22:57:03 policy=none rep=2 end
+22:57:03 policy=none rep=3 start
+{"policy": "none", "rep": 3, "ok": 137, "failed": 0, "tokens": 28630, "wall_s": 590.8, "tok_per_s": 48.5}
+23:06:54 policy=none rep=3 end
+23:07:46 policy=draft rep=1 start
+{"policy": "draft", "rep": 1, "ok": 108, "failed": 0, "tokens": 22531, "wall_s": 565.9, "tok_per_s": 39.8}
+23:17:13 policy=draft rep=1 end
+23:17:13 policy=draft rep=2 start
+{"policy": "draft", "rep": 2, "ok": 110, "failed": 0, "tokens": 23194, "wall_s": 580.8, "tok_per_s": 39.9}
+23:26:54 policy=draft rep=2 end
+23:26:54 policy=draft rep=3 start
+{"policy": "draft", "rep": 3, "ok": 106, "failed": 0, "tokens": 22157, "wall_s": 566.2, "tok_per_s": 39.1}
+23:36:20 policy=draft rep=3 end
+23:37:12 policy=switch rep=1 start
+{"policy": "switch", "rep": 1, "ok": 109, "failed": 0, "tokens": 22663, "wall_s": 577.5, "tok_per_s": 39.2}
+23:46:49 policy=switch rep=1 end
+23:46:49 policy=switch rep=2 start
+{"policy": "switch", "rep": 2, "ok": 109, "failed": 0, "tokens": 22978, "wall_s": 589.0, "tok_per_s": 39.0}
+23:56:39 policy=switch rep=2 end
+23:56:39 policy=switch rep=3 start
+{"policy": "switch", "rep": 3, "ok": 106, "failed": 0, "tokens": 22262, "wall_s": 583.1, "tok_per_s": 38.2}
+00:06:22 policy=switch rep=3 end

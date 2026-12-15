@@ -2,7 +2,7 @@
 
 End-of-semester research project (Research Methods). The project measures speculative decoding with several concurrent users on one NVIDIA Jetson Orin Nano Super (8 GB unified memory), finds the user count where it stops helping, and tests a simple load-based on/off switch.
 
-Status: **Steps 4, 5 and 6 done**: full sweep (120 runs), analysis, and the load-aware switch test, all in [results/](results/README.md). Draft-model speculation helps up to about 4 to 5 users and slows things down from 6 (chat) and at 8 (both tasks); an extra sweep at 3, 5 and 6 users pinned this down. A switch that restarts the server to turn speculation on and off works, but each switch costs about a minute, so on 3-minute quiet and busy periods it is slower than leaving speculation off (0.79x). Step 7 in progress: first paper draft in [paper/main.pdf](paper/main.pdf). See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
+Status: **Steps 4, 5 and 6 done**: full sweep (120 runs), analysis, and the load-aware switch test, all in [results/](results/README.md). Draft-model speculation helps up to about 4 to 5 users and slows things down from 6 (chat) and at 8 (both tasks); an extra sweep at 3, 5 and 6 users pinned this down. A switch that restarts the server to turn speculation on and off works, but each switch costs about a minute, so on 3-minute quiet and busy periods it is slower than leaving speculation off (0.79x). Step 7 in progress: first paper draft in [paper/main.pdf](paper/main.pdf) (Word version: [paper/paper_draft.docx](paper/paper_draft.docx)); final 17-slide presentation in [paper/presentation.pptx](paper/presentation.pptx). See [PLAN.md](PLAN.md) for the full step list. This README is updated at the end of each step.
 
 ## Research question
 
@@ -116,7 +116,7 @@ hardware/            spec capture from the board
 scripts/             spec collection script
 bench/               load generator, run scripts, pinned llama.cpp commit
 results/             raw CSV logs and tegrastats logs
-paper/               IEEE conference-style paper (LaTeX)
+paper/               IEEE conference-style paper (LaTeX, PDF, Word) and presentation slides
 ```
 
 ## Paper format
